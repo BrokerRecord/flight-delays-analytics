@@ -1,0 +1,12 @@
+flight_delays:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PG_HOST', 'localhost') }}"
+      port: "{{ env_var('PG_PORT', '5434') | int }}"
+      user: "{{ env_var('PG_USER', 'flights') }}"
+      password: "{{ env_var('PG_PASSWORD', 'flights') }}"
+      dbname: "{{ env_var('PG_DATABASE', 'flights') }}"
+      schema: dbt
+      threads: 4

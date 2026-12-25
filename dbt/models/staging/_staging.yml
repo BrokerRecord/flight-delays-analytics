@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Fichiers CSV Kaggle chargés sans modification.
+    tables:
+      - name: flights
+      - name: airlines
+      - name: airports
+
+models:
+  - name: stg_flights
+    description: Une ligne par vol, avec les bons types.
+    columns:
+      - name: flight_id
+        data_tests: [unique, not_null]
+      - name: flight_date
+        data_tests: [not_null]
+  - name: stg_airlines
+    columns:
+      - name: airline_code
+        data_tests: [unique, not_null]
+  - name: stg_airports
+    columns:
+      - name: airport_code
+        data_tests: [unique, not_null]

@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_airport_id_map
+    description: Correspondance entre les identifiants numériques d'octobre et les codes IATA.
+    columns:
+      - name: airport_id
+        data_tests: [unique, not_null]
+      - name: airport_code
+        description: Doit être unique, sinon deux identifiants pointent vers le même aéroport.
+        data_tests:
+          - unique
+          - relationships:
+              arguments: {to: ref('stg_airports'), field: airport_code}

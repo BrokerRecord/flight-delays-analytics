@@ -1,0 +1,10 @@
+# Les CSV Kaggle sont trop lourds pour GitHub (limite de 100 Mo par fichier)
+data/*
+!data/.gitkeep
+.env
+.venv/
+__pycache__/
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+logs/

@@ -1,0 +1,2 @@
+select airline_code, airline_name
+from {{ ref('stg_airlines') }}

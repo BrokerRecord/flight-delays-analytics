@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: flights_postgres
+    environment:
+      POSTGRES_USER: ${PG_USER:-flights}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-flights}
+      POSTGRES_DB: ${PG_DATABASE:-flights}
+    ports:
+      - "127.0.0.1:${PG_PORT:-5434}:5432"
+    volumes:
+      - flights_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-flights} -d ${PG_DATABASE:-flights}"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  flights_data:
